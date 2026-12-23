@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Покупка авиабилетов</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<main>
+<small>СЕВЕР &nbsp; / &nbsp; АВИАЛИНИИ</small>
+<h1>Покупка авиабилетов</h1>
+<form onsubmit="event.preventDefault();document.querySelector('output').textContent='Форма заполнена'" onreset="document.querySelector('output').textContent=''">
+<fieldset><legend>01 &nbsp; Маршрут</legend>
+<div><label class="short" for="from">Откуда</label><input id="from" name="from" list="cities" placeholder="Откуда" required maxlength="60"></div>
+<div><label class="short" for="to">Куда</label><input id="to" name="to" list="cities" placeholder="Куда" required maxlength="60"></div>
+<datalist id="cities"><option>Красноярск</option><option>Москва</option><option>Сочи</option><option>Новосибирск</option></datalist>
+<label>Вылет<input name="outbound" type="date" required></label>
+<label>Обратно, если нужно<input name="inbound" type="date"></label>
+<label>Пассажиры<input name="count" type="number" min="1" max="9" value="1" required></label>
+<label>Класс<select name="cabin"><option>Эконом</option><option>Бизнес</option></select></label>
+</fieldset>
+<fieldset><legend>02 &nbsp; Покупатель</legend>
+<div><label class="short" for="person">Имя и фамилия</label><input type="text" name="person" id="person" placeholder="Имя и фамилия" autocomplete="name" required maxlength="100"></div>
+<div><label class="short" for="phone">Телефон</label><input type="tel" name="phone" id="phone" placeholder="Телефон" autocomplete="tel" required maxlength="100"></div>
+<div><label class="short" for="mail">Электронная почта</label><input type="email" name="mail" id="mail" placeholder="Электронная почта" autocomplete="email" required maxlength="100"></div>
+<label>Багаж<select name="bag"><option>Ручная кладь</option><option>Чемодан до 23 кг</option></select></label>
+<label class="wide">Пожелания<textarea name="note" rows="2" maxlength="400" placeholder="Например, место у окна"></textarea></label>
+</fieldset>
+<label><input name="agree" type="checkbox" required> Принимаю условия перевозки</label>
+<p>Учебная форма. Используйте вымышленные данные.</p>
+<button>Проверить заказ</button> <button type="reset">Очистить</button>
+</form>
+<output aria-live="polite"></output>
+</main>
+</body></html>

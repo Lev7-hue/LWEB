@@ -1,0 +1,12 @@
+body {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--unit);
+  --unit:min(11vw, 15vh, 80px);
+  height:calc(100vh - 16px);
+}
+.digit { display:flex; flex-direction:column }
+.digit > div { display:flex }
+.digit > div > div { width:var(--unit); height:var(--unit) }
+.on { background:#006653 }

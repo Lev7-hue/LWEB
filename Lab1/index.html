@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Язык ассемблера</title>
+<link rel="stylesheet" href="assets/normalize.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<main id="start">
+<header><small>ПРОГРАММИРОВАНИЕ &nbsp; / &nbsp; 12</small>
+<h1>Assembly. Как процессор складывает числа</h1>
+<p>Что происходит, когда программа вычисляет <code>7 + 5</code>? Проследим за одним регистром процессора от записи первого числа до получения ответа.</p></header>
+<nav aria-label="Содержание"><ol><li><a href="#history">История создания</a></li><li><a href="#overview">Обзор языка</a></li><li><a href="#code">Примеры кода</a></li></ol></nav>
+<section id="history"><h2>История создания</h2>
+<figure class="left"><img src="assets/0.svg" alt="Бумажная лента с рядами отверстий"><figcaption>Перфолента</figcaption></figure>
+<p>На ранних компьютерах код операции и адрес данных приходилось задавать числами. Заметить ошибку в последовательности битов трудно. Буквенные обозначения команд упростили запись и проверку программ.</p>
+<p>В мае <time datetime="1949-05">1949 года</time> Дэвид Уилер написал для кембриджской машины <strong>EDSAC</strong> начальные команды. Они считывали программу с бумажной ленты, переводили символьную запись в машинные слова и размещали их в памяти. На <a href="https://www.cl.cam.ac.uk/~mr10/edsacposter.pdf">схеме Кембриджского университета</a> можно сопоставить команды и их двоичное представление.</p>
+<p>Позже ассемблеры научились вычислять адреса по меткам. Теперь при вставке новой инструкции программист мог оставить имя цели перехода, а пересчётом адресов занималась программа.</p></section>
+<section id="overview"><h2>Обзор языка</h2>
+<figure class="right"><img src="assets/1.svg" alt="Схема микросхемы процессора"><figcaption>Процессор</figcaption></figure>
+<p><dfn>Язык ассемблера</dfn> описывает инструкции конкретной архитектуры. Код для x86 и ARM различается даже при одинаковом алгоритме. В примерах ниже используется синтаксис <a href="https://www.nasm.us/doc/nasm03.html">NASM</a> для x86-64.</p>
+<ul><li><b>Мнемоника</b> обозначает операцию.</li><li><b>Операнды</b> задают данные и место для результата.</li><li><b>Метка</b> присваивает имя позиции в программе.</li></ul>
+<table><caption>Изменения регистра EAX</caption>
+<thead><tr><th scope="col">Команда</th><th scope="col">Действие</th><th scope="col">EAX</th></tr></thead>
+<tbody><tr><th scope="row"><code>mov eax, 7</code></th><td>Записать число</td><td>7</td></tr>
+<tr><th scope="row"><code>add eax, 5</code></th><td>Прибавить пять</td><td>12</td></tr></tbody>
+<tfoot><tr><th colspan="3">Значения приведены в десятичной системе</th></tr></tfoot></table>
+<p>Чтобы проверить ход вычисления, пригодятся следующие инструменты.</p>
+<ul class="tools"><li>NASM переводит исходный файл в объектный код.</li><li>Компоновщик связывает функцию с вызывающей программой.</li><li>Отладчик позволяет выполнить команды по одной и увидеть содержимое регистров.</li></ul></section>
+<section id="code"><h2>Примеры кода</h2>
+<figure class="center"><img src="assets/2.svg" alt="После прибавления пяти число семь меняется на двенадцать"></figure>
+<p>Первая функция возвращает постоянную сумму. Инструкция <code>mov</code> перезаписывает старое значение регистра. Затем <code>add</code> сохраняет результат в первом операнде.</p>
+<pre class="explanation"><code><span class="k">sum:</span>
+    <span class="s">mov</span> eax, <span class="k">7</span>
+    <span class="s">add</span> eax, <span class="k">5</span>
+    <span class="s">ret</span></code></pre>
+<p>Во второй функции обнулим регистр и трижды прибавим к нему два. Команда <code>dec</code> уменьшает счётчик, а <code>jnz</code> возвращает управление к метке, пока счётчик отличен от нуля.</p>
+<pre><code><span class="k">six:</span>
+    <span class="s">xor</span> eax, eax
+    <span class="s">mov</span> ecx, <span class="k">3</span>
+<span class="k">.again:</span>
+    <span class="s">add</span> eax, <span class="k">2</span>
+    <span class="s">dec</span> ecx
+    <span class="s">jnz</span> .again
+    <span class="s">ret</span></code></pre>
+<p>После трёх проходов в EAX останется <samp>6</samp>. Обе функции рассчитаны на вызов из другой программы.</p></section>
+<footer><p><a href="#start">К началу статьи</a></p><details open><summary>Использованные теги и свойства CSS</summary><p>HTML · a, b, body, caption, code, details, dfn, figcaption, figure, footer, h1, h2, head, header, html, img, li, link, main, meta, nav, ol, p, pre, samp, section, small, span, strong, summary, table, tbody, td, tfoot, th, thead, time, title, tr, ul</p><p>CSS · background, background-color, border, border-bottom, border-collapse, border-radius, border-top, box-sizing, caption-side, clear, color, cursor, display, flex-wrap, float, font-family, font-size, font-weight, gap, height, letter-spacing, line-height, list-style-image, margin, margin-inline, margin-left, margin-right, margin-top, max-width, outline, outline-offset, overflow-wrap, overflow-x, padding, padding-block, padding-top, scroll-behavior, scroll-margin-top, tab-size, text-align, text-decoration-thickness, text-underline-offset, vertical-align, white-space, width, word-spacing</p></details></footer>
+</main></body></html>
